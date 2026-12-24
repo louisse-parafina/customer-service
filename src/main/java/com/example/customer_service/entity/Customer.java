@@ -27,7 +27,7 @@ public class Customer {
     private String customerEmail;
 
     @Column(nullable = false, length = 100)
-    private String address;
+    private String address1;
 
     @Column(length = 100)
     private String address2;

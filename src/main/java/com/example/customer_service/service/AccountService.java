@@ -35,7 +35,7 @@ public class AccountService {
                 .customerName(req.getCustomerName())
                 .customerMobile(req.getCustomerMobile())
                 .customerEmail(req.getCustomerEmail())
-                .address(req.getAddress())
+                .address1(req.getAddress1())
                 .address2(req.getAddress2())
                 .build();
 
@@ -77,7 +77,7 @@ public class AccountService {
                 .customerName(customer.getCustomerName())
                 .customerMobile(customer.getCustomerMobile())
                 .customerEmail(customer.getCustomerEmail())
-                .address1(customer.getAddress())
+                .address1(customer.getAddress1())
                 .address2(customer.getAddress2())
                 .savings(accounts)
                 .transactionStatusCode(302)

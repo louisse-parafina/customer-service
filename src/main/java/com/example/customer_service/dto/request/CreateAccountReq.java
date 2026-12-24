@@ -15,26 +15,26 @@ import javax.validation.constraints.Size;
 @NoArgsConstructor
 public class CreateAccountReq {
 
-    @NotBlank
+    @NotBlank(message = "customerName is required field")
     @Size(max = 50)
     private String customerName;
 
-    @NotBlank
+    @NotBlank(message = "customerMobile is required field")
     @Size(max = 20)
     private String customerMobile;
 
-    @NotBlank(message = "Email is required field")
+    @NotBlank(message = "customerEmail is required field")
     @Size(max = 50)
     @Email(message = "Invalid email format")
     private String customerEmail;
 
-    @NotBlank
+    @NotBlank(message = "address1 is required field")
     @Size(max = 100)
-    private String address;
+    private String address1;
 
     @Size(max = 100)
     private String address2;
 
-    @NotNull
+    @NotNull(message = "accountType(S/C) is required field")
     private AccountType accountType; // included based on request detail
 }
