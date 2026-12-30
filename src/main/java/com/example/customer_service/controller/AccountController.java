@@ -4,6 +4,7 @@ import com.example.customer_service.dto.request.CreateAccountReq;
 import com.example.customer_service.dto.response.CreateAccountResp;
 import com.example.customer_service.dto.response.CustomerInquiryResp;
 import com.example.customer_service.service.AccountService;
+import com.example.customer_service.service.impl.AccountServiceImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -17,7 +18,6 @@ import javax.validation.Valid;
 public class AccountController {
 
     private final AccountService accountService;
-
 
     public AccountController(AccountService accountService) {
         this.accountService = accountService;

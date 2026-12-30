@@ -8,6 +8,7 @@ import com.example.customer_service.entity.CustomerAccount;
 import com.example.customer_service.enums.AccountType;
 import com.example.customer_service.repository.CustomerAccountRepository;
 import com.example.customer_service.repository.CustomerRepository;
+import com.example.customer_service.service.impl.AccountServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -18,14 +19,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
-import java.util.Arrays;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class AccountServiceTest {
+class AccountServiceImplTest {
 
     @Mock
     private CustomerRepository customerRepository;
@@ -34,7 +34,7 @@ class AccountServiceTest {
     private CustomerAccountRepository customerAccountRepository;
 
     @InjectMocks
-    private AccountService accountService;
+    private AccountServiceImpl accountServiceImpl;
 
 
     // createAccount_savingsAccount_success
@@ -58,7 +58,7 @@ class AccountServiceTest {
         ArgumentCaptor<Customer> customerCaptor = ArgumentCaptor.forClass(Customer.class);
         ArgumentCaptor<CustomerAccount> accountCaptor = ArgumentCaptor.forClass(CustomerAccount.class);
 
-        CreateAccountResp resp = accountService.createAccount(req);
+        CreateAccountResp resp = accountServiceImpl.createAccount(req);
 
         verify(customerRepository, times(1))
                 .save(customerCaptor.capture());
@@ -105,7 +105,7 @@ class AccountServiceTest {
         ArgumentCaptor<Customer> customerCaptor = ArgumentCaptor.forClass(Customer.class);
         ArgumentCaptor<CustomerAccount> accountCaptor = ArgumentCaptor.forClass(CustomerAccount.class);
 
-        CreateAccountResp resp = accountService.createAccount(req);
+        CreateAccountResp resp = accountServiceImpl.createAccount(req);
 
         verify(customerRepository, times(1))
                 .save(customerCaptor.capture());
@@ -157,7 +157,7 @@ class AccountServiceTest {
         when(customerAccountRepository.findByCustomer_CustomerNumber(customerNumber))
                 .thenReturn(java.util.Collections.singletonList(account));
 
-        CustomerInquiryResp resp = accountService.getAccountDetails(customerNumber);
+        CustomerInquiryResp resp = accountServiceImpl.getAccountDetails(customerNumber);
 
         assertEquals(customerNumber, resp.getCustomerNumber());
         assertEquals("Test Customer", resp.getCustomerName());
@@ -188,7 +188,7 @@ class AccountServiceTest {
 
         ResponseStatusException exception = assertThrows(
                 ResponseStatusException.class,
-                () -> accountService.getAccountDetails(customerNumber)
+                () -> accountServiceImpl.getAccountDetails(customerNumber)
         );
 
         assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
